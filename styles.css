@@ -455,6 +455,25 @@ section { max-width: var(--maxw); margin: 0 auto; padding: 0 28px; }
   color: var(--muted);
 }
 
+/* Terminal-style output sample (Agent API card) */
+.card__term {
+  margin: 0;
+  padding: 14px 16px;
+  font-family: var(--mono);
+  font-size: 0.76rem;
+  line-height: 1.6;
+  color: var(--text);
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  overflow-x: auto;
+  white-space: pre;
+}
+.card__term .t-dim { color: var(--muted); }
+.card__term .t-ok { color: #34D399; }
+.card__term .t-warn { color: #FBBF24; }
+.card__term .t-err { color: #F87171; }
+
 /* "Why it's interesting" (mini-service cards) */
 .card__why { margin-top: 20px; padding-top: 18px; border-top: 1px solid var(--border); }
 .card__why-label {

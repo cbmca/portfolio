@@ -311,6 +311,47 @@
       </div>
 
       <div class="grid">
+        <article class="card reveal" style="--accent:#4C8DFF;--accent-soft:rgba(76,141,255,.12);">
+          <div class="card__head">
+            <span class="status status--live"></span>
+            <span class="card__kicker">Payments · AI agents</span>
+          </div>
+          <h3 class="card__title">GeoProwl Agent API</h3>
+          <p class="card__tagline">AI agents pay per call, in USDC, for GeoProwl's clue bank. No account, no API key: the HTTP 402 response is the checkout.</p>
+          <ul class="chips chips--sm">
+            <li>x402</li><li>USDC on Base</li><li>Coinbase CDP</li><li>MCP</li><li>Next.js</li><li>Vercel</li>
+          </ul>
+          <div class="endpoints">
+            <span class="endpoints__label">API surface · api.geoprowl.com</span>
+            <ul>
+              <li><span class="m">GET</span><code>/v1</code><em>free catalog: endpoints, prices, network</em></li>
+              <li><span class="m">GET</span><code>/v1/clues/sample</code><em>$0.05 · one clue, medium tier, with its source</em></li>
+              <li><span class="m">GET</span><code>/v1/clues/states/{code}</code><em>$0.10 · up to 5 clues × 3 difficulty tiers, plus measured player difficulty</em></li>
+              <li><span class="m">POST</span><code>/mcp</code><em>the same three tools for MCP clients, paid in-protocol</em></li>
+            </ul>
+          </div>
+          <figure class="card__shot">
+<pre class="card__term"><span class="t-dim">$</span> GET /v1/clues/states/MO
+<span class="t-warn">402</span> Payment Required <span class="t-dim">· $0.10</span>
+<span class="t-dim">  agent signs, retries…</span>
+<span class="t-ok">200</span> OK  <span class="t-dim">· settled onchain</span>
+<span class="t-dim">  tx 0x37a5…7b9f</span>
+
+<span class="t-dim">$</span> GET /v1/clues/states/XX
+<span class="t-warn">402</span> → <span class="t-err">404</span> <span class="t-dim">· not charged</span></pre>
+            <figcaption>Real mainnet run: a paid pack settles; a bad state code is refused after payment is verified, and never collected.</figcaption>
+          </figure>
+          <div class="card__why">
+            <span class="card__why-label">Why it's interesting</span>
+            <p>AI agents can't sign up for accounts or type in a card number, so the payment rides on the request itself. Any request without payment gets a 402 quote. The agent signs a USDC authorization and retries, and Coinbase's facilitator settles it on Base only when the response succeeds, so a failed call costs the agent nothing. The product is data that's hard to fake: about 11,600 clues written from Census, CDC, USDA, NPS and NOAA data, each with its source, and difficulty measured from about 47,600 real player rounds. Coinbase's x402 Bazaar indexed it after the first mainnet payment, and the MCP server lets agents buy without writing any HTTP code.</p>
+          </div>
+          <div class="expand__links">
+            <a href="https://api.geoprowl.com/v1" target="_blank" rel="noopener">Catalog ↗</a>
+            <a href="https://api.geoprowl.com/llms.txt" target="_blank" rel="noopener">llms.txt ↗</a>
+            <a href="https://basescan.org/tx/0x37a55a7502e7fba0b35aa0bb01840fae18ab295c98c13cc88a44ddd243717b9f" target="_blank" rel="noopener">Settlement on Basescan ↗</a>
+          </div>
+        </article>
+
         <article class="card reveal" style="--accent:#8B5CF6;--accent-soft:rgba(139,92,246,.12);">
           <div class="card__head">
             <span class="status status--live"></span>

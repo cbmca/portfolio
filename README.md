@@ -11,6 +11,7 @@ projects, framed around execution, process, and technical problem-solving.
 - **GeoProwl** — browser arcade of educational games; LLM-generated daily challenge from real data.gov data
 - **Clipping API** — ffmpeg-on-Lambda micro-service that cuts branded highlight clips
 - **Search Pulse** — turns Google Search Console data into ranked SEO recommendations
+- **GeoProwl Agent API** — pay-per-call clue data for AI agents over x402 (USDC on Base), plus a paid MCP server
 
 ## Stack
 Plain HTML/CSS/JS — no build step, no dependencies. Fonts via Google Fonts;
