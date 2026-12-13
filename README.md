@@ -1,6 +1,6 @@
 # Portfolio — Chris McAndrew
 
-A static, single-page portfolio: *problem to solution, on repeat*. Five shipped
+A static, single-page portfolio: *problem to solution, on repeat*. Shipped
 projects, framed around execution, process, and technical problem-solving.
 
 **Live:** https://cbmca.github.io/portfolio/
